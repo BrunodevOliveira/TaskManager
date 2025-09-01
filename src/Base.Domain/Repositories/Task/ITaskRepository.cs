@@ -1,0 +1,8 @@
+﻿namespace Base.Domain.Repositories.Task;
+using Entities;
+
+public interface ITaskRepository
+{
+    System.Threading.Tasks.Task Add( Task task);
+    System.Threading.Tasks.Task<List<Task>> GetAllForProject(Guid projectId);
+}
