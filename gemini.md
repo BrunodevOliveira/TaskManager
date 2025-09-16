@@ -96,7 +96,7 @@ apropriados ao domínio de negócio em questão. O foco é seguir a estrutura e 
 3. [Communication - Contratos de Comunicação](#3-communication---contratos-de-comunicação)
 4. [Exception - Sistema de Erros](#4-exception---sistema-de-erros)
 5. [Application - Casos de Uso](#5-application---casos-de-uso)
-6. [Infrastructure - Acesso a Dados](#6-infrastructure---acesso-a-dados)
+6. [Infrastructure - Acesso a Dados](#6. 🔧 Infrastructure - Acesso a Dados)
 7. [API - Endpoints HTTP](#7-api---endpoints-http)
 8. [Configuração Final e Testes](#8-configuração-final-e-testes)
 
@@ -605,6 +605,16 @@ public class RegisterExpenseUseCase : IRegisterExpenseUseCase
 ```
 
 #### F. Configurar Injeção de Dependência
+- Métodos de extensão: adicionam funcionalidades a tipos existentes sem modificar o código original, deixando o código mais fluente e organizado.
+- Regras para uma classe de extensão:
+
+   - [ ] A classe **DEVE** ser estática
+   - [ ] O método **DEVE** ser estático
+   - [ ] O `this` antes do primeiro parâmetro o torna um método de extensão
+- Observação: Ao usar `this IServiceCollection services`, você está dizendo ao compilador: "Este método `AddApplication` agora é uma nova ferramenta que pertence a qualquer objeto do tipo `IServiceCollection`."
+- Injetar classe de extensão
+  - [ ] Adcionar uma refeência entre o projeto .API para o projeto .Application caso não exista;
+  - [ ] No `Progam.cs` após a linha `var builder = WebApplication.CreateBuilder(args);` chamar nosso novo método de extensão `builder.Services.AddAplication();`;
 
 ```csharp
 // src/CashFlow.Application/DependencyInjectionExtension.cs
@@ -633,6 +643,21 @@ public static class DependencyInjectionExtension
         services.AddScoped<IRegisterExpenseUseCase, RegisterExpenseUseCase>();
         services.AddScoped<IGetAllExpenseUseCase, GetAllExpenseUseCase>();
     }
+}
+```
+
+#### G. Definir Contratos de Serviços Externos (ex: Criptografia)
+A camada de `Application` é responsável por definir as interfaces (contratos) para quaisquer serviços externos que ela precise, como criptografia, envio de e-mails, etc. Isso segue o Princípio da Inversão de Dependência.
+
+**Localização:** `src/CashFlow.Application/Security/Cryptography/`
+
+```csharp
+// Exemplo: src/CashFlow.Application/Security/Cryptography/IPasswordEncrypter.cs
+namespace CashFlow.Application.Security.Cryptography;
+
+public interface IPasswordEncrypter
+{
+    string Encrypt(string password);
 }
 ```
 
@@ -796,21 +821,64 @@ public static class DependencyInjectionExtension
 }
 ```
 
-#### F. Criar e Aplicar Migrations
+#### F. Implementar Contratos de Serviços Externos
+A camada de `Infrastructure` fornece as implementações concretas para os contratos definidos na `Application`.
+
+**Localização:** `src/CashFlow.Infrastructure/Security/Cryptography/`
+
+```csharp
+// Exemplo: src/CashFlow.Infrastructure/Security/Cryptography/BCryptPasswordEncrypter.cs
+using CashFlow.Application.Security.Cryptography;
+using BCrypt.Net;
+
+namespace CashFlow.Infrastructure.Security.Cryptography;
+
+public class BCryptPasswordEncrypter : IPasswordEncrypter
+{
+    public string Encrypt(string password)
+    {
+        return BCrypt.HashPassword(password);
+    }
+}
+```
+
+#### G. Registrar Serviços Externos na Injeção de Dependência
+Assim como os repositórios, as implementações de serviços devem ser registradas no container de DI da `Infrastructure`.
+
+```csharp
+// Adicionar ao método AddInfrastructure em src/CashFlow.Infrastructure/DependencyInjectionExtension.cs
+
+// ...
+public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+{
+    AddDbContext(services, configuration);
+    AddRepositories(services);
+    AddSecurity(services); // Adicionar esta chamada
+}
+
+// ...
+
+private static void AddSecurity(IServiceCollection services)
+{
+    services.AddScoped<IPasswordEncrypter, BCryptPasswordEncrypter>();
+}
+```
+
+#### H. Criar e Aplicar Migrations
+Este é o último passo da camada de infraestrutura, onde as alterações no modelo de dados são traduzidas em scripts de banco de dados e aplicadas.
 
 ```bash
 # Instalar ferramenta do EF Core (apenas uma vez)
 dotnet tool install --global dotnet-ef
 
-# Criar migration
+# Criar migration (a partir da pasta da API)
 cd src/CashFlow.API
-dotnet ef migrations add InitialCreate -p ../CashFlow.Infrastructure -s .
+dotnet ef migrations add NOME_DA_MIGRATION -p ../CashFlow.Infrastructure
 
 # Aplicar migration
-dotnet ef database update -p ../CashFlow.Infrastructure -s .
+dotnet ef database update -p ../CashFlow.Infrastructure
 ```
 
----
 
 ## 7. 🌐 API - Endpoints HTTP
 

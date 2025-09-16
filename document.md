@@ -39,7 +39,7 @@ Gere uma entrada no seguinte formato markdown:
 **INSTRUÇÕES ESPECIAIS:**
 1. Use linguagem técnica mas didática para desenvolvedores júnior
 2. Sempre inclua comentários em português nos exemplos de código
-3. Explique o "porquê" das decisões, não apeVerdadenas o "o que"
+3. Explique o "porquê" das decisões, não apenas o "o que"
 4. Se não houver mudanças significativas, apenas indique "Sem alterações relevantes para documentar"
 5. Mantenha consistência com a arquitetura do projeto
 6. Foque em mudanças nas camadas Domain, Application, Infrastructure, API, Communication e Exception
@@ -101,3 +101,164 @@ public interface ITaskRepository
 ### 📋 **Próximos Passos Sugeridos**
 - Implementar as classes concretas dos repositórios e do `UnitOfWork` na camada de `Infrastructure`.
 - Criar os DTOs (Data Transfer Objects) na camada de `Communication` para definir os contratos da API, evitando a exposição direta das entidades de domínio.
+---
+
+## [Data: 2025-09-01] [Hash: 1a2e4a8] - Criação da Camada de Comunicação (DTOs)
+
+### 📝 **Resumo das Alterações**
+- Criação de DTOs (Data Transfer Objects) para as requisições de criação de cada entidade: `RequestRegisterUserJson`, `RequestCreateProjectJson`, `RequestAddTaskJson`, e `RequestAddCommentJson`.
+- Definição dos DTOs de resposta correspondentes para confirmar as operações: `ResponseRegisteredUserJson`, `ResponseProjectJson`, `ResponseTaskJson`, e `ResponseCommentJson`.
+- Implementação de um DTO padronizado para respostas de erro, `ResponseErrorJson`, para garantir consistência na comunicação de falhas da API.
+- Duplicação dos enums (`PriorityType`, `StatusType`) na camada de Comunicação para manter o projeto desacoplado da camada de Domínio.
+
+### 🏗️ **Decisões Técnicas**
+- **Padrão DTO (Data Transfer Object)**: Adotado para criar um "contrato" de API estável e seguro. Isso desacopla a representação externa dos dados (o que o cliente vê) das nossas entidades de domínio internas, evitando a exposição de campos sensíveis e nos dando flexibilidade para evoluir o domínio sem quebrar a API.
+- **Contrato de Erro Padronizado**: O `ResponseErrorJson`, com sua `List<string>`, foi criado para que a API sempre retorne erros de forma previsível. Isso facilita o tratamento de erros no frontend e permite o retorno de múltiplos erros de validação de uma só vez.
+- **Independência da Camada**: A duplicação dos enums foi uma decisão arquitetural deliberada para garantir que o projeto `Base.Communication` seja autossuficiente e não tenha nenhuma dependência ou referência ao projeto `Base.Domain`, fortalecendo o desacoplamento entre as camadas.
+
+### 💻 **Exemplos de Código**
+```csharp
+// RequestAddTaskJson mostra um DTO de requisição complexo.
+// Note que ele pede o ProjectId, pois uma tarefa precisa pertencer a um projeto,
+// mas não pede o Status, pois isso é definido pela lógica de negócio no servidor.
+public class RequestAddTaskJson
+{
+    public string Title { get; set; } =  string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public DateTime? DueDate { get; set; }
+    public PriorityType Priority { get; set; }
+    public Guid ProjectId { get; set; }
+}
+```
+```csharp
+// ResponseErrorJson define um contrato padrão para todas as falhas da API,
+// permitindo a comunicação de um ou múltiplos erros.
+public class ResponseErrorJson
+{
+    public List<string> ErrorMessages { get; set; }
+
+    public ResponseErrorJson(string errorMessage)
+    {
+        ErrorMessages = new List<string> { errorMessage };
+    }
+
+    public ResponseErrorJson(List<string> errorMessages)
+    {
+        ErrorMessages = errorMessages;
+    }
+}
+```
+
+### 🔄 **Impacto no Projeto**
+- A camada de `Communication` agora define formalmente como os clientes interagirão com a API para as operações de criação.
+- A próxima camada a ser desenvolvida, `Application`, usará esses DTOs como parâmetros de entrada e tipos de retorno para seus casos de uso.
+- O projeto `Base.Communication` foi mantido "puro", sem dependências de outros projetos da solução.
+
+### 📋 **Próximos Passos Sugeridos**
+- Iniciar a camada de `Exception`, criando um `ExceptionFilter` global que utilize o `ResponseErrorJson` para padronizar todas as respostas de erro da API.
+- Iniciar a camada de `Application`, criando os Casos de Uso que receberão os `Request` DTOs e orquestrarão a lógica de negócio.
+---
+
+## [Data: 2025-09-01] [Hash: 54a72fd] - Criação da Camada de Exceções e Mensagens de Erro
+
+### 📝 **Resumo das Alterações**
+- Criação de uma classe base abstrata para exceções do projeto: `BaseException`.
+- Implementação de uma exceção específica para erros de validação, `ErrorOnValidationException`, que é capaz de carregar uma lista de mensagens de erro.
+- Criação de arquivos de recurso (`.resx`) para armazenar as mensagens de erro de forma centralizada e permitir internacionalização (i18n).
+- Adição de um conjunto abrangente de mensagens de erro (em inglês e português) para os cenários de validação das entidades `User`, `Project`, `Task`, e `Comment`.
+
+### 🏗️ **Decisões Técnicas**
+- **Exceções Customizadas**: A criação de uma hierarquia de exceções (`BaseException` -> `ErrorOnValidationException`) permite que a API capture e trate os erros da nossa aplicação de forma diferenciada de erros inesperados do sistema. Isso possibilita o retorno de status codes HTTP específicos (como `400 Bad Request` para validação) e respostas bem formatadas.
+- **Internacionalização (i18n) com `.resx`**: O uso de arquivos de recurso (`ResourceErrorMessages.resx` e `ResourceErrorMessages.pt-BR.resx`) desacopla as mensagens de erro do código-fonte. Isso facilita a manutenção, a adição de novos idiomas e permite que a API responda no idioma solicitado pelo cliente.
+- **`ErrorOnValidationException` com Lista**: A decisão de incluir uma `List<string>` nesta exceção é crucial para a experiência do usuário, pois permite que a API retorne todos os erros de validação de um formulário de uma só vez, em vez de forçar o usuário a corrigir um erro de cada vez.
+
+### 💻 **Exemplos de Código**
+```csharp
+// Exceção customizada para carregar múltiplos erros de validação.
+public class ErrorOnValidationException : BaseException
+{
+    public List<string> Errors { get; set; }
+
+    public ErrorOnValidationException(List<string> errorMessages)
+    {
+        Errors = errorMessages;
+    }
+}
+```
+```xml
+<!-- Exemplo de como uma mensagem de erro é armazenada no arquivo .resx -->
+<data name="USER_PASSWORD_MIN_LENGTH" xml:space="preserve">
+    <value>Password must be at least 8 characters long</value>
+</data>
+
+<!-- E sua correspondente tradução no arquivo .pt-BR.resx -->
+<data name="USER_PASSWORD_MIN_LENGTH" xml:space="preserve">
+    <value>A senha deve ter pelo menos 8 caracteres</value>
+</data>
+```
+
+### 🔄 **Impacto no Projeto**
+- O projeto agora tem um sistema robusto e centralizado para gerenciar e reportar erros de negócio e validação.
+- A camada de `Application` usará a `ErrorOnValidationException` para sinalizar falhas de validação.
+- A camada de `API` (futuramente) conterá um `ExceptionFilter` que interceptará essas exceções e usará o `ResponseErrorJson` para construir a resposta de erro padronizada.
+
+### 📋 **Próximos Passos Sugeridos**
+- Implementar os validadores na camada de `Application` que irão popular e lançar a `ErrorOnValidationException`.
+- Criar o `ExceptionFilter` na camada de `API` para conectar o sistema de exceções com as respostas HTTP.
+---
+
+## [Data: 2025-09-01] [Hash: 4f130f1] - Criação da Camada de Aplicação (Casos de Uso)
+
+### 📝 **Resumo das Alterações**
+- Implementação dos Casos de Uso (Use Cases) para as funcionalidades principais: `RegisterUser`, `GetAllUsers`, `CreateProject`, `GetAllProjects`, `AddTask`, `GetAllTasksForProject`, e `AddComment`.
+- Criação de Validadores com `FluentValidation` para cada operação de escrita, garantindo a integridade dos dados de entrada.
+- Separação da lógica de validação em `ValidateFormat` (regras de formato) e `ValidateBusiness` (regras de negócio, como checar se um email já existe).
+- Configuração do `AutoMapper` para mapear DTOs para Entidades e vice-versa.
+- Definição da interface `IPasswordEncrypter` para abstrair a lógica de criptografia de senha, seguindo o Princípio da Inversão de Dependência.
+- Criação de um método de extensão `AddApplication` para registrar todos os serviços da camada (Use Cases e AutoMapper) no container de injeção de dependência.
+
+### 🏗️ **Decisões Técnicas**
+- **Padrão Use Case**: Cada funcionalidade foi encapsulada em sua própria classe, tornando a lógica de negócio explícita, organizada e fácil de testar.
+- **Injeção de Dependência**: Os Casos de Uso recebem suas dependências (`IRepository`, `IMapper`, `IUnitOfWork`, `IPasswordEncrypter`) via construtor, o que promove o baixo acoplamento e alta testabilidade.
+- **Validação em Duas Etapas**: A separação entre validação de formato e de negócio permite otimizações. A validação de formato é rápida e não acessa o banco, enquanto a de negócio, que é mais custosa, só é executada se a primeira passar.
+- **Contrato de Criptografia**: Ao definir a `IPasswordEncrypter` na `Application`, a camada de negócio dita suas necessidades de segurança sem se acoplar a uma tecnologia específica (como o BCrypt), deixando essa decisão para a camada de `Infrastructure`.
+
+### 💻 **Exemplos de Código**
+```csharp
+// O RegisterUserUseCase demonstra a orquestração completa de um caso de uso.
+public class RegisterUserUseCase : IRegisterUserUseCase
+{
+    // ... injeção de dependências ...
+
+    public async Task<ResponseRegisterUserJson> Execute(RequestRegisterUserJson request)
+    {
+        // 1. Valida o formato e as regras de negócio
+        await Validate(request);
+
+        // 2. Mapeia o DTO para a entidade
+        var entity = _mapper.Map<User>(request);
+
+        // 3. Usa o serviço de criptografia para proteger a senha
+        entity.Password = _passwordEncrypter.Encrypt(request.Password);
+        
+        // 4. Persiste no banco de dados
+        await _repository.Add(entity);
+        await _unitOfWork.Commit();
+        
+        // 5. Mapeia a entidade para a resposta
+        return _mapper.Map<ResponseRegisterUserJson>(entity);
+    }
+
+    // ... métodos de validação ...
+}
+```
+
+### 🔄 **Impacto no Projeto**
+- A camada de `Application` está completa e funcional, contendo toda a lógica de negócio da API.
+- O projeto **não compila** neste momento, o que é esperado. A `Application` definiu um contrato (`IPasswordEncrypter`) que ainda não possui uma implementação concreta na camada de `Infrastructure`.
+- A camada de `Infrastructure` agora tem a responsabilidade de implementar as interfaces de repositório (`IUserRepository`, etc.) e a nova interface de criptografia.
+
+### 📋 **Próximos Passos Sugeridos**
+- Iniciar a **Etapa 6: Infrastructure**, começando pela instalação dos pacotes do Entity Framework e pela implementação da `IPasswordEncrypter` para fazer o projeto compilar novamente.
+- Implementar as classes concretas dos repositórios (`UserRepository`, `ProjectRepository`, etc.).
+- Criar o `DbContext` da aplicação.
