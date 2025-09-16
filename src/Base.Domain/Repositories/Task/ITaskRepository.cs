@@ -5,4 +5,6 @@ public interface ITaskRepository
 {
     System.Threading.Tasks.Task Add( Task task);
     System.Threading.Tasks.Task<List<Task>> GetAllForProject(Guid projectId);
+    
+    System.Threading.Tasks.Task<bool> DoesTaskExist(Guid taskId);
 }
