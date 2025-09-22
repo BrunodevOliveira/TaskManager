@@ -262,3 +262,68 @@ public class RegisterUserUseCase : IRegisterUserUseCase
 - Iniciar a **Etapa 6: Infrastructure**, começando pela instalação dos pacotes do Entity Framework e pela implementação da `IPasswordEncrypter` para fazer o projeto compilar novamente.
 - Implementar as classes concretas dos repositórios (`UserRepository`, `ProjectRepository`, etc.).
 - Criar o `DbContext` da aplicação.
+---
+
+## [Data: 2025-09-19] [Hash: 903689c] - Implementação da Camada de Infraestrutura
+
+### 📝 **Resumo das Alterações**
+- Implementação das classes concretas para todos os repositórios: `UserRepository`, `ProjectRepository`, `TaskRepository`, e `CommentRepository`.
+- Implementação da classe `UnitOfWork`, que encapsula a chamada `SaveChangesAsync` do DbContext.
+- Criação da classe `BaseDbContext`, que define os `DbSet`s para todas as entidades e representa a sessão com o banco de dados.
+- Implementação da `BCryptPasswordEncrypter` como a solução concreta para a interface `IPasswordEncrypter`, utilizando a biblioteca `BCrypt.Net-Next`.
+- Configuração da injeção de dependência para a camada de `Infrastructure`, registrando o `DbContext`, todos os repositórios, o `UnitOfWork` e o serviço de criptografia.
+- Criação e aplicação da primeira migration do Entity Framework (`InitialModel`), gerando o esquema completo do banco de dados, incluindo a tabela de junção `ProjectUser` para o relacionamento N-para-N.
+
+### 🏗️ **Decisões Técnicas**
+- **Padrão Repository (Implementação)**: As classes de repositório utilizam o `DbContext` injetado para traduzir os métodos das interfaces (`Add`, `GetAll`, etc.) em comandos do Entity Framework (`AddAsync`, `ToListAsync`, `AnyAsync`).
+- **Otimização de Leitura com `AsNoTracking()`**: As consultas que são apenas para leitura (como `GetAll`) utilizam o método `AsNoTracking()` para desligar o rastreador de mudanças do EF, resultando em uma performance significativamente melhor.
+- **BCrypt.Net-Next para Hashing**: Foi escolhida a biblioteca `BCrypt.Net-Next` para a implementação da criptografia de senhas por ser um padrão de mercado, robusto e seguro, que lida automaticamente com a geração de `salt` para cada hash.
+- **Migrations do EF Core**: O sistema de migrations foi utilizado para versionar o esquema do banco de dados, permitindo que as alterações no modelo de entidades sejam aplicadas ao banco de forma controlada e rastreável.
+
+### 💻 **Exemplos de Código**
+```csharp
+// A implementação do UserRepository mostra o uso do DbContext e dos métodos do EF.
+public class UserRepository : IUserRepository
+{
+    private readonly BaseDbContext _context;
+
+    public UserRepository(BaseDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task Add(User user)
+    {
+        await _context.Users.AddAsync(user);
+    }
+
+    public async Task<bool> DoesEmailExist(string email)
+    {
+        // AnyAsync é a forma mais performática de checar a existência.
+        return await _context.Users.AnyAsync(user => user.Email == email);
+    }
+    // ...
+}
+```
+```csharp
+// O método AddDbContext configura o EF para usar o MySQL com a connection string do appsettings.
+private static void AddDbContext(IServiceCollection services, IConfiguration configuration)
+{
+    var connectionString = configuration.GetConnectionString("Connection");
+    var version = new Version(8,0,37);
+    var serverVersion = new MySqlServerVersion(version);
+    
+    services.AddDbContext<BaseDbContext>(config => config.UseMySql(connectionString, serverVersion));
+}
+```
+
+### 🔄 **Impacto no Projeto**
+- A camada de `Infrastructure` está completa, fornecendo todas as implementações concretas para os contratos definidos nas camadas de `Domain` e `Application`.
+- O projeto agora **compila com sucesso**, pois a dependência `IPasswordEncrypter` foi resolvida.
+- A aplicação está pronta para se conectar a um banco de dados MySQL e persistir dados reais.
+- O esquema do banco de dados foi criado e está sincronizado com o modelo de entidades.
+
+### 📋 **Próximos Passos Sugeridos**
+- Iniciar a **Etapa 7: API**, que envolve a criação dos `Controllers` para expor os casos de uso como endpoints HTTP.
+- Implementar o `ExceptionFilter` global na camada de API para tratar as exceções customizadas e retornar respostas de erro padronizadas.
+- Configurar o `CultureMiddleware` para habilitar a internacionalização das mensagens de erro.

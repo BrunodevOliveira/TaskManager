@@ -210,6 +210,10 @@ public class Expense
 > **Por quê?** `Guid`s são gerados de forma independente e são globalmente únicos, o que é uma grande vantagem em sistemas distribuídos e previne a exposição da contagem de registros da sua API.
 > A partir de agora, nossas entidades seguirão o padrão de usar `Guid` como o tipo do `Id`, como definido em nossa `BaseEntity`.
 
+>**Regra para relacionamento 1-para-N:**
+> A classe que tem a `ICollection<T>` (a lista) é o lado "1"*. (Project tem ICollection<Task>).
+> A classe que é o tipo *dentro* da `ICollection<T>` é o lado *"N"*. (Task está dentro de ICollection<Task>).
+
 **Dicas para o Júnior:**
 - Use `string.Empty` para inicializar strings obrigatórias
 - Use `?` para propriedades opcionais (nullable)
@@ -863,20 +867,39 @@ private static void AddSecurity(IServiceCollection services)
     services.AddScoped<IPasswordEncrypter, BCryptPasswordEncrypter>();
 }
 ```
+#### H. Configurar `appsettings.Development.json`
 
-#### H. Criar e Aplicar Migrations
+```json
+// src/CashFlow.API/appsettings.Development.json
+{
+  "ConnectionStrings": {
+    "Connection": "Server=127.0.0.1;Database=<NOME DO BANCO>;Uid=root;Pwd=<SENHA PARA ACESSO>;SslMode=None;AllowPublicKeyRetrieval=True"
+  }
+}
+```
+
+#### I. Adicionar método de extensão a classe `Program.cs`
+```csharp
+//Injeções de dependência
+builder.Services.AddInfrastructure(builder.Configuration);
+```
+
+#### J. Criar e Aplicar Migrations
 Este é o último passo da camada de infraestrutura, onde as alterações no modelo de dados são traduzidas em scripts de banco de dados e aplicadas.
 
 ```bash
 # Instalar ferramenta do EF Core (apenas uma vez)
 dotnet tool install --global dotnet-ef
 
+# Verificar se o pacote de Design está instalado em API.csproj, caso não esteja, executar o comando
+dotnet add  package Microsoft.EntityFrameworkCore.Design 
+
 # Criar migration (a partir da pasta da API)
 cd src/CashFlow.API
-dotnet ef migrations add NOME_DA_MIGRATION -p ../CashFlow.Infrastructure
+dotnet ef migrations add NOME_DA_MIGRATION -p ../Base.Infrastructure
 
 # Aplicar migration
-dotnet ef database update -p ../CashFlow.Infrastructure
+dotnet ef database update -p ../Base.Infrastructure
 ```
 
 
@@ -886,24 +909,7 @@ Expõe os endpoints e configura a aplicação web.
 
 ### 📝 Checklist Detalhado
 
-#### A. Configurar appsettings.json
-
-```json
-// src/CashFlow.API/appsettings.Development.json
-{
-  "ConnectionStrings": {
-    "Connection": "Server=localhost;Database=cashflowdb;Uid=root;Pwd=3453"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  }
-}
-```
-
-#### B. Criar Exception Filter
+#### A. Criar Exception Filter
 
 ```csharp
 // src/CashFlow.API/Filters/ExceptionFilter.cs
@@ -956,7 +962,7 @@ public class ExceptionFilter : IExceptionFilter
 }
 ```
 
-#### C. Criar Middleware de Cultura
+#### B. Criar Middleware de Cultura
 
 ```csharp
 // src/CashFlow.API/Middleware/CultureMiddleware.cs
@@ -994,7 +1000,7 @@ public class CultureMiddleware
 }
 ```
 
-#### D. Criar Controller
+#### C. Criar Controller
 
 ```csharp
 // src/CashFlow.API/Controllers/ExpensesController.cs
@@ -1039,7 +1045,7 @@ public class ExpensesController : ControllerBase
 }
 ```
 
-#### E. Configurar Program.cs
+#### D. Configurar Program.cs
 
 ```csharp
 // src/CashFlow.API/Program.cs
