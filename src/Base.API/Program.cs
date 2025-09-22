@@ -1,4 +1,5 @@
 using Base.Application;
+using Base.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+//Injeções de dependência
+builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddAplication();
 
 var app = builder.Build();
