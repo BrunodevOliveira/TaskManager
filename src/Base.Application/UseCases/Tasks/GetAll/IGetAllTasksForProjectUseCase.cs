@@ -6,5 +6,5 @@ namespace Base.Application.UseCases.Tasks.GetAll;
 
 public interface IGetAllTasksForProjectUseCase
 {
-    System.Threading.Tasks.Task<ResponseAllTaskForProjectJson> Execute(RequestAllTaskForProjectJson request);
+    System.Threading.Tasks.Task<ResponseAllTaskForProjectJson> Execute(Guid projectId);
 }

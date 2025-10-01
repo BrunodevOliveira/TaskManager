@@ -195,6 +195,15 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Id do usuário orbigatório.
+        /// </summary>
+        public static string USER_ID_REQUIRED {
+            get {
+                return ResourceManager.GetString("USER_ID_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Nome do usuário não pode exceder a 50 caracteres.
         /// </summary>
         public static string USER_NAME_MAX_LENGTH {
@@ -209,6 +218,15 @@ namespace Base.Exception {
         public static string USER_NAME_REQUIRED {
             get {
                 return ResourceManager.GetString("USER_NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usuário não encontrado.
+        /// </summary>
+        public static string USER_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("USER_NOT_FOUND", resourceCulture);
             }
         }
         

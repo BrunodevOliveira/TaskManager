@@ -195,6 +195,15 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to User id is required.
+        /// </summary>
+        public static string USER_ID_REQUIRED {
+            get {
+                return ResourceManager.GetString("USER_ID_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to User name cannot exceed 50 characters..
         /// </summary>
         public static string USER_NAME_MAX_LENGTH {
@@ -209,6 +218,15 @@ namespace Base.Exception {
         public static string USER_NAME_REQUIRED {
             get {
                 return ResourceManager.GetString("USER_NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User not found.
+        /// </summary>
+        public static string USER_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("USER_NOT_FOUND", resourceCulture);
             }
         }
         

@@ -75,4 +75,10 @@
     <data name="TASK_NOT_FOUND" xml:space="preserve">
         <value>Task not found</value>
     </data>
+    <data name="USER_NOT_FOUND" xml:space="preserve">
+        <value>User not found</value>
+    </data>
+    <data name="USER_ID_REQUIRED" xml:space="preserve">
+        <value>User id is required</value>
+    </data>
 </root>

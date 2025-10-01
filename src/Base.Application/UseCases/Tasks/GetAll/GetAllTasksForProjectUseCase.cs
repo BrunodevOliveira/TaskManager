@@ -23,12 +23,15 @@ public class GetAllTasksForProjectUseCase : IGetAllTasksForProjectUseCase
     }
 
 
-    public async Task<ResponseAllTaskForProjectJson> Execute(RequestAllTaskForProjectJson request)
+    public async Task<ResponseAllTaskForProjectJson> Execute(Guid projectId)
     {
-        ValidateFormat(request);
-        await ValidateBusiness(request);
+        if (projectId == Guid.Empty)
+        {
+            throw new ErrorOnValidationException([ResourceErrorMessages.TASK_PROJECTID_REQUIRED]);
+        }
+        await ValidateBusiness(projectId);
         
-        var tasksForProject = await  _repository.GetAllForProject(request.ProjectId);
+        var tasksForProject = await  _repository.GetAllForProject(projectId);
 
 
         return new ResponseAllTaskForProjectJson
@@ -37,10 +40,10 @@ public class GetAllTasksForProjectUseCase : IGetAllTasksForProjectUseCase
         };
     }
 
-    private void ValidateFormat(RequestAllTaskForProjectJson request)
+    private void ValidateFormat(Guid projectId)
     {
         var validator = new GetAllTasksForProjectValidator();
-        var result = validator.Validate(request);
+        var result = validator.Validate(projectId);
         
         if(result.IsValid) return;
         
@@ -49,13 +52,14 @@ public class GetAllTasksForProjectUseCase : IGetAllTasksForProjectUseCase
         throw new ErrorOnValidationException(errorMessages);
     }
 
-    private async Task ValidateBusiness(RequestAllTaskForProjectJson request)
+    private async Task ValidateBusiness(Guid projectId)
     {
-        var projectExists = await _projectRepository.DoesProjectExist(request.ProjectId);
+        var projectExists = await _projectRepository.DoesProjectExist(projectId);
 
         if (!projectExists)
         {
             throw new ErrorOnValidationException([ResourceErrorMessages.TASK_PROJECT_NOT_EXIST]);
         }
     }
+
 }

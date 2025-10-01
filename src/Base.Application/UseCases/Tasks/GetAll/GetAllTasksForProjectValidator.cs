@@ -4,11 +4,11 @@ using FluentValidation;
 
 namespace Base.Application.UseCases.Tasks.GetAll;
 
-public class GetAllTasksForProjectValidator : AbstractValidator<RequestAllTaskForProjectJson>
+public class GetAllTasksForProjectValidator : AbstractValidator<Guid>
 {
     public GetAllTasksForProjectValidator()
     {
-        RuleFor(x => x.ProjectId)
+        RuleFor(x => x)
             .NotEmpty()
             .WithMessage(ResourceErrorMessages.TASK_PROJECTID_REQUIRED);
     }

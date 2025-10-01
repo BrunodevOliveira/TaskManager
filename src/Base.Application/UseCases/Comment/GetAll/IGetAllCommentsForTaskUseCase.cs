@@ -5,5 +5,5 @@ namespace Base.Application.UseCases.Comment.GetAll;
 
 public interface IGetAllCommentsForTaskUseCase
 {
-    Task<ResponseAllCommentsForTaskJson> Execute(RequestAllCommentsForTaskJson request);
+    Task<ResponseAllCommentsForTaskJson> Execute(Guid taskId );
 }

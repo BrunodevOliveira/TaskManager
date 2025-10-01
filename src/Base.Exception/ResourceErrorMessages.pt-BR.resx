@@ -75,4 +75,10 @@
     <data name="TASK_NOT_FOUND" xml:space="preserve">
         <value>Tarefa não encontrada</value>
     </data>
+    <data name="USER_NOT_FOUND" xml:space="preserve">
+        <value>Usuário não encontrado</value>
+    </data>
+    <data name="USER_ID_REQUIRED" xml:space="preserve">
+        <value>Id do usuário orbigatório</value>
+    </data>
 </root>

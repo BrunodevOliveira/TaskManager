@@ -22,12 +22,16 @@ public class GetAllCommentsForTaskUseCaseUseCase : IGetAllCommentsForTaskUseCase
         _taskRepository = taskRepository;
     }
     
-    public async Task<ResponseAllCommentsForTaskJson> Execute(RequestAllCommentsForTaskJson request)
+    public async Task<ResponseAllCommentsForTaskJson> Execute(Guid taskId)
     {
-        ValidateFormat(request);
-        await ValidateBusiness(request);
+        if (taskId == Guid.Empty)
+        {
+            throw new ErrorOnValidationException([ResourceErrorMessages.COMMENT_TASKID_REQUIRED]);
+        }
+
+        await ValidateBusiness(taskId);
         
-        var response = await _commentRepository.GetAllForTask(request.TaskId);
+        var response = await _commentRepository.GetAllForTask(taskId);
 
         return new ResponseAllCommentsForTaskJson
         {
@@ -47,9 +51,9 @@ public class GetAllCommentsForTaskUseCaseUseCase : IGetAllCommentsForTaskUseCase
         throw new ErrorOnValidationException(errorMessages);
     }
     
-    private async Task ValidateBusiness(RequestAllCommentsForTaskJson request)
+    private async Task ValidateBusiness(Guid taskId)
     {
-        var taskExists = await _taskRepository.DoesTaskExist(request.TaskId);
+        var taskExists = await _taskRepository.DoesTaskExist(taskId);
         if (!taskExists)
         {
             throw new ErrorOnValidationException([ResourceErrorMessages.TASK_NOT_FOUND]);

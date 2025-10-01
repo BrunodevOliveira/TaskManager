@@ -23,7 +23,25 @@ public class UserRepository : IUserRepository
     {
        return await _context.Users.AsNoTracking().ToListAsync();
     }
+    
+    public async Task<User?> GetById(Guid id)
+    {
+        return await _context.Users.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
+    }
 
+    public Task Put(User user)
+    {
+         _context.Users.Update(user);
+         return Task.CompletedTask; 
+    }
+
+    public Task Delete(Guid id)
+    {
+        var userToDelete = new User { Id = id };
+        _context.Users.Remove(userToDelete);
+        return Task.CompletedTask;
+    }
+    
     public async Task<bool> DoesEmailExist(string email)
     {
         return await _context.Users.AnyAsync(u => u.Email == email);

@@ -16,6 +16,7 @@ public class AutoMapping : Profile
     private void RequestToEntity()
     {
         CreateMap<RequestRegisterUserJson, User>();
+        CreateMap<RequestUserJson, User>(); 
         CreateMap<RequestCreateProjectJson, Project>();
         CreateMap<RequestAddTaskJson, Domain.Entities.Task>();
         CreateMap<RequestAddCommentJson, Comment>();
@@ -25,6 +26,7 @@ public class AutoMapping : Profile
     private void EntityToResponse()
     {
         CreateMap<User, ResponseRegisterUserJson>();
+        CreateMap<User, ResponseUserJson>(); 
         CreateMap<Project, ResponseProjectJson>();
         CreateMap<Domain.Entities.Task, RequestAddTaskJson>();
         CreateMap<Comment, RequestAddCommentJson>();

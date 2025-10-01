@@ -5,7 +5,9 @@ using Base.Application.UseCases.Projects.Create;
 using Base.Application.UseCases.Projects.GetAll;
 using Base.Application.UseCases.Tasks.Add;
 using Base.Application.UseCases.Tasks.GetAll;
+using Base.Application.UseCases.Users.Delete;
 using Base.Application.UseCases.Users.GetAll;
+using Base.Application.UseCases.Users.GetForId;
 using Base.Application.UseCases.Users.Register;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -39,6 +41,8 @@ public static class DependencyInjectionExtension
     {
         services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
         services.AddScoped<IGetAllUsersUseCase, GetAllUsersUseCaseUseCase>();
+        services.AddScoped<IGetUserForIdUseCase, GetUserForIdUseCase>();
+        services.AddScoped<IDeleteUserUseCase, DeleteUserUseCase>();
         services.AddScoped<ICreateProjectUseCase, CreateProjectUseCase>();
         services.AddScoped<IGetAllProjectsUseCase, GetAllProjectsUseCase>();
         services.AddScoped<IAddTaskUseCase, AddTaskUseCase>();
