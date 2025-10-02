@@ -17,7 +17,7 @@ public class AutoMapping : Profile
     {
         CreateMap<RequestRegisterUserJson, User>();
         CreateMap<RequestUserJson, User>(); 
-        CreateMap<RequestCreateProjectJson, Project>();
+        CreateMap<RequestProjectJson, Project>();
         CreateMap<RequestAddTaskJson, Domain.Entities.Task>();
         CreateMap<RequestAddCommentJson, Comment>();
       

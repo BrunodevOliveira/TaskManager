@@ -5,5 +5,5 @@ namespace Base.Application.UseCases.Projects.Create;
 
 public interface ICreateProjectUseCase
 {
-    System.Threading.Tasks.Task<ResponseProjectJson> Execute(RequestCreateProjectJson request);
+    System.Threading.Tasks.Task<ResponseProjectJson> Execute(RequestProjectJson request);
 }

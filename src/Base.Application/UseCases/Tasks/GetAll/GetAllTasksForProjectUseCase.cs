@@ -58,7 +58,7 @@ public class GetAllTasksForProjectUseCase : IGetAllTasksForProjectUseCase
 
         if (!projectExists)
         {
-            throw new ErrorOnValidationException([ResourceErrorMessages.TASK_PROJECT_NOT_EXIST]);
+            throw new ErrorOnValidationException([ResourceErrorMessages.TASK_PROJECT_NOT_FOUND]);
         }
     }
 

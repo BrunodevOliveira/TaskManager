@@ -96,11 +96,29 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Id do projeto é obrigatório.
+        /// </summary>
+        public static string PROJECT_ID_REQUIRED {
+            get {
+                return ResourceManager.GetString("PROJECT_ID_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Nome do projeto é obrigatório.
         /// </summary>
         public static string PROJECT_NAME_REQUIRED {
             get {
                 return ResourceManager.GetString("PROJECT_NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Projeto não encontrado.
+        /// </summary>
+        public static string PROJECT_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("PROJECT_NOT_FOUND", resourceCulture);
             }
         }
         
@@ -143,9 +161,9 @@ namespace Base.Exception {
         /// <summary>
         ///   Looks up a localized string similar to Projeto não existe.
         /// </summary>
-        public static string TASK_PROJECT_NOT_EXIST {
+        public static string TASK_PROJECT_NOT_FOUND {
             get {
-                return ResourceManager.GetString("TASK_PROJECT_NOT_EXIST", resourceCulture);
+                return ResourceManager.GetString("TASK_PROJECT_NOT_FOUND", resourceCulture);
             }
         }
         

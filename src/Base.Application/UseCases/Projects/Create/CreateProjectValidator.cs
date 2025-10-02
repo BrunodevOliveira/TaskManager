@@ -4,7 +4,7 @@ using FluentValidation;
 
 namespace Base.Application.UseCases.Projects.Create;
 
-public class CreateProjectValidator : AbstractValidator<RequestCreateProjectJson>
+public class CreateProjectValidator : AbstractValidator<RequestProjectJson>
 {
     public CreateProjectValidator()
     {

@@ -1,5 +1,8 @@
 ﻿using Base.Application.UseCases.Projects.Create;
+using Base.Application.UseCases.Projects.Delete;
 using Base.Application.UseCases.Projects.GetAll;
+using Base.Application.UseCases.Projects.GetForId;
+using Base.Application.UseCases.Projects.Update;
 using Base.Communication.Requests;
 using Base.Communication.Response;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +17,7 @@ public class ProjectController : ControllerBase
     [ProducesResponseType(typeof(ResponseProjectJson),StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ResponseErrorJson),StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Register(
-        [FromBody] RequestCreateProjectJson request,
+        [FromBody] RequestProjectJson request,
         [FromServices] ICreateProjectUseCase useCase
     )
     {
@@ -31,6 +34,37 @@ public class ProjectController : ControllerBase
         if(response.Projects.Count == 0) return NoContent();  
         
         return Ok(response);
-    } 
-    
+    }
+
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(ResponseProjectJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetProjectForId([FromRoute] Guid id,
+        [FromServices] IGetProjectForIdUseCase useCase)
+    {
+        var response = await useCase.Execute(id);
+        return Ok(response);
+    }
+
+    [HttpPost("{id}")]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateProject([FromRoute] Guid id, [FromBody] RequestProjectJson request,
+        [FromServices] IUpdateProjectUseCase useCase)
+    {
+        var response = await useCase.Execute(id, request);
+        return Ok(response);
+    }
+
+    [HttpDelete("{id}")]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteProject([FromRoute] Guid id, [FromServices] IDeleteProjectUseCase useCase)
+    {
+        await useCase.Execute(id);
+        return NoContent();
+    }
 }

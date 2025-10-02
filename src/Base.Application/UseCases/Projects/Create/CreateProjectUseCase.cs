@@ -20,7 +20,7 @@ public class CreateProjectUseCase : ICreateProjectUseCase
         _mapper = mapper;
     }
     
-    public async Task<ResponseProjectJson> Execute(RequestCreateProjectJson request)
+    public async Task<ResponseProjectJson> Execute(RequestProjectJson request)
     {
         ValidateFormat(request);
         var project = _mapper.Map<Domain.Entities.Project>(request);
@@ -31,7 +31,7 @@ public class CreateProjectUseCase : ICreateProjectUseCase
         return _mapper.Map<ResponseProjectJson>(project);
     }
 
-    private void ValidateFormat(RequestCreateProjectJson request)
+    private void ValidateFormat(RequestProjectJson request)
     {
         var validator = new CreateProjectValidator();
         var result = validator.Validate(request);
