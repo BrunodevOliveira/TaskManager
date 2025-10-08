@@ -46,4 +46,9 @@ public class UserRepository : IUserRepository
     {
         return await _context.Users.AnyAsync(u => u.Email == email);
     }
+
+    public async Task<bool> DoesUserExist(Guid userId)
+    {
+        return await _context.Users.AnyAsync(u => u.Id == userId);
+    }
 }

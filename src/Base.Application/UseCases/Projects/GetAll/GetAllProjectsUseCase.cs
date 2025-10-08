@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Base.Communication.Response;
+using Base.Communication.Responses;
 using Base.Domain.Repositories.Project;
 
 namespace Base.Application.UseCases.Projects.GetAll;
@@ -21,7 +22,7 @@ public class GetAllProjectsUseCase : IGetAllProjectsUseCase
 
         return new ReponseAllProjectsJson
         {
-            Projects = _mapper.Map<List<ResponseProjectJson>>(projectsEntites)
+            Projects = _mapper.Map<List<ResponseShortProjectJson>>(projectsEntites)
         };
     }
 }

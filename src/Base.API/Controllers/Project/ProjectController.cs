@@ -1,7 +1,9 @@
-﻿using Base.Application.UseCases.Projects.Create;
+﻿using Base.Application.UseCases.Projects.AddUser;
+using Base.Application.UseCases.Projects.Create;
 using Base.Application.UseCases.Projects.Delete;
 using Base.Application.UseCases.Projects.GetAll;
 using Base.Application.UseCases.Projects.GetForId;
+using Base.Application.UseCases.Projects.RemoveUserOfProject;
 using Base.Application.UseCases.Projects.Update;
 using Base.Communication.Requests;
 using Base.Communication.Response;
@@ -47,6 +49,30 @@ public class ProjectController : ControllerBase
         return Ok(response);
     }
 
+    [HttpPost("{projectId}/users/{userId}")]
+    [ProducesResponseType(typeof(ResponseProjectJson),StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson),StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> AddUserToProject([FromServices] IAddUserToProjectUseCase useCase,
+        [FromRoute] Guid projectId, [FromRoute] Guid userId)
+    {
+         await useCase.Execute(projectId, userId);
+         return NoContent();
+         
+    }
+    
+    [HttpDelete("{projectId}/users/{userId}")]
+    [ProducesResponseType(typeof(ResponseProjectJson),StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson),StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RemoveUserFromProject([FromServices] IRemoveUserFromProjectUseCase useCase,
+        [FromRoute] Guid projectId, [FromRoute] Guid userId)
+    {
+        await useCase.Execute(projectId, userId);
+        return NoContent();
+         
+    }
+
     [HttpPost("{id}")]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
@@ -67,4 +93,6 @@ public class ProjectController : ControllerBase
         await useCase.Execute(id);
         return NoContent();
     }
+    
+    
 }

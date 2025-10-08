@@ -87,4 +87,10 @@
     <data name="PROJECT_NOT_FOUND" xml:space="preserve">
         <value>Projeto não encontrado</value>
     </data>
+    <data name="PROJECT_USER_IS_ALREADY" xml:space="preserve">
+        <value>Usuário já pertence ao projeto</value>
+    </data>
+    <data name="PROJECT_USER_NOT_FOUND" xml:space="preserve">
+        <value>Usuário não encontrado no projeto</value>
+    </data>
 </root>

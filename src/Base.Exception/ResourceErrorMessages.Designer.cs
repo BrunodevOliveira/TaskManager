@@ -123,6 +123,24 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to User is already in project.
+        /// </summary>
+        public static string PROJECT_USER_IS_ALREADY {
+            get {
+                return ResourceManager.GetString("PROJECT_USER_IS_ALREADY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User not found in project.
+        /// </summary>
+        public static string PROJECT_USER_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("PROJECT_USER_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Description is required.
         /// </summary>
         public static string TASK_DESCRIPTION_REQUIRED {
