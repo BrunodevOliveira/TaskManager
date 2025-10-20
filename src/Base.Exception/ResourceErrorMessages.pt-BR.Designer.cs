@@ -141,6 +141,24 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Tarefa concluída não pode ser deletada.
+        /// </summary>
+        public static string TASK_CANNOT_BE_DELETED {
+            get {
+                return ResourceManager.GetString("TASK_CANNOT_BE_DELETED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tarefa não pode ser atualizada.
+        /// </summary>
+        public static string TASK_CANNOT_BE_UPDATED {
+            get {
+                return ResourceManager.GetString("TASK_CANNOT_BE_UPDATED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Descrição é obrigatória.
         /// </summary>
         public static string TASK_DESCRIPTION_REQUIRED {
@@ -155,6 +173,15 @@ namespace Base.Exception {
         public static string TASK_DUEDATE_INVALID {
             get {
                 return ResourceManager.GetString("TASK_DUEDATE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Id da tarefa é obrigatório.
+        /// </summary>
+        public static string TASK_ID_REQUIRED {
+            get {
+                return ResourceManager.GetString("TASK_ID_REQUIRED", resourceCulture);
             }
         }
         
@@ -195,6 +222,15 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Status inválido.
+        /// </summary>
+        public static string TASK_STATUS_INVALID {
+            get {
+                return ResourceManager.GetString("TASK_STATUS_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Título obrigatório.
         /// </summary>
         public static string TASK_TITLE_REQUIRED {
@@ -209,6 +245,15 @@ namespace Base.Exception {
         public static string UNKNOWN_ERROR {
             get {
                 return ResourceManager.GetString("UNKNOWN_ERROR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O usuário não pertence ao projeto da tarefa e não pode ser atribuído.
+        /// </summary>
+        public static string USER_DOES_NOT_BELONG_TO_THE_PROJECT {
+            get {
+                return ResourceManager.GetString("USER_DOES_NOT_BELONG_TO_THE_PROJECT", resourceCulture);
             }
         }
         
@@ -254,6 +299,15 @@ namespace Base.Exception {
         public static string USER_NAME_REQUIRED {
             get {
                 return ResourceManager.GetString("USER_NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usuário não é o atribuído a tarefa.
+        /// </summary>
+        public static string USER_NOT_ASSIGN_TASK {
+            get {
+                return ResourceManager.GetString("USER_NOT_ASSIGN_TASK", resourceCulture);
             }
         }
         

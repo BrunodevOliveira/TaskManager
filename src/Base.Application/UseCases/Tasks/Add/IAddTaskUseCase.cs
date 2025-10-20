@@ -5,5 +5,5 @@ namespace Base.Application.UseCases.Tasks.Add;
 
 public interface IAddTaskUseCase
 {
-    System.Threading.Tasks.Task<ResponseTaskJson> Execute(RequestAddTaskJson request);
+    System.Threading.Tasks.Task<ResponseShortTaskJson> Execute(RequestAddTaskJson request);
 }

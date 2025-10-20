@@ -36,7 +36,7 @@ public class GetAllTasksForProjectUseCase : IGetAllTasksForProjectUseCase
 
         return new ResponseAllTaskForProjectJson
         {
-            Tasks = _mapper.Map<List<ResponseTaskJson>>(tasksForProject)
+            Tasks = _mapper.Map<List<ResponseShortTaskJson>>(tasksForProject)
         };
     }
 

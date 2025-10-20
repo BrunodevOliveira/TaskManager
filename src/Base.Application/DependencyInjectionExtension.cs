@@ -1,10 +1,21 @@
 ﻿using Base.Application.AutoMapper;
 using Base.Application.UseCases.Comment.Add;
 using Base.Application.UseCases.Comment.GetAll;
+using Base.Application.UseCases.Projects.AddUser;
 using Base.Application.UseCases.Projects.Create;
+using Base.Application.UseCases.Projects.Delete;
 using Base.Application.UseCases.Projects.GetAll;
+using Base.Application.UseCases.Projects.GetForId;
+using Base.Application.UseCases.Projects.RemoveUserFromProject;
+using Base.Application.UseCases.Projects.RemoveUserOfProject;
+using Base.Application.UseCases.Projects.Update;
 using Base.Application.UseCases.Tasks.Add;
+using Base.Application.UseCases.Tasks.AssignUserToTask;
+using Base.Application.UseCases.Tasks.ChangeTaskStatus;
+using Base.Application.UseCases.Tasks.Delete;
 using Base.Application.UseCases.Tasks.GetAll;
+using Base.Application.UseCases.Tasks.GetForId;
+using Base.Application.UseCases.Tasks.Update;
 using Base.Application.UseCases.Users.Delete;
 using Base.Application.UseCases.Users.GetAll;
 using Base.Application.UseCases.Users.GetForId;
@@ -39,14 +50,31 @@ public static class DependencyInjectionExtension
 
     private static void AddUseCase(IServiceCollection services)
     {
+        // UseCases de User 
         services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
         services.AddScoped<IGetAllUsersUseCase, GetAllUsersUseCaseUseCase>();
         services.AddScoped<IGetUserForIdUseCase, GetUserForIdUseCase>();
         services.AddScoped<IDeleteUserUseCase, DeleteUserUseCase>();
+    
+        // UseCases de Project
         services.AddScoped<ICreateProjectUseCase, CreateProjectUseCase>();
         services.AddScoped<IGetAllProjectsUseCase, GetAllProjectsUseCase>();
+        services.AddScoped<IGetProjectForIdUseCase, GetProjectForIdUseCase>(); 
+        services.AddScoped<IUpdateProjectUseCase, UpdateProjectUseCase>();        
+        services.AddScoped<IDeleteProjectUseCase, DeleteProjectUseCase>();         
+        services.AddScoped<IAddUserToProjectUseCase, AddUserToProjectUseCase>();   
+        services.AddScoped<IRemoveUserFromProjectUseCase, RemoveUserFromProjectUseCase>();   
+   
+        // UseCases de Task
         services.AddScoped<IAddTaskUseCase, AddTaskUseCase>();
         services.AddScoped<IGetAllTasksForProjectUseCase, GetAllTasksForProjectUseCase>();
+        services.AddScoped<IGetTaskForIdUseCase, GetTaskForIdUseCase>();   
+        services.AddScoped<IUpdateTaskUseCase, UpdateTaskUseCase>();
+        services.AddScoped<IDeleteTaskUseCase, DeleteTaskUseCase>();
+        services.AddScoped<IAssignUserToTaskUseCase, AssignUserToTaskUseCase>();
+        services.AddScoped<IChangeTaskStatusUseCase, ChangeTaskStatusUseCase>();
+   
+        // UseCases de Comment 
         services.AddScoped<ICommentAddUseCase, CommentAddUseCase>();
         services.AddScoped<IGetAllCommentsForTaskUseCase, GetAllCommentsForTaskUseCaseUseCase>();
         

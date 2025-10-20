@@ -93,4 +93,22 @@
     <data name="PROJECT_USER_NOT_FOUND" xml:space="preserve">
         <value>Usuário não encontrado no projeto</value>
     </data>
+    <data name="TASK_ID_REQUIRED" xml:space="preserve">
+        <value>Id da tarefa é obrigatório</value>
+    </data>
+    <data name="TASK_STATUS_INVALID" xml:space="preserve">
+        <value>Status inválido</value>
+    </data>
+    <data name="TASK_CANNOT_BE_UPDATED" xml:space="preserve">
+        <value>Tarefa não pode ser atualizada</value>
+    </data>
+    <data name="TASK_CANNOT_BE_DELETED" xml:space="preserve">
+        <value>Tarefa concluída não pode ser deletada</value>
+    </data>
+    <data name="USER_DOES_NOT_BELONG_TO_THE_PROJECT" xml:space="preserve">
+        <value>O usuário não pertence ao projeto da tarefa e não pode ser atribuído</value>
+    </data>
+    <data name="USER_NOT_ASSIGN_TASK" xml:space="preserve">
+        <value>Usuário não é o atribuído a tarefa</value>
+    </data>
 </root>

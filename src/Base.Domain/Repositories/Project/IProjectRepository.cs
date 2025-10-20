@@ -13,4 +13,6 @@ public interface IProjectRepository
     void RemoveUserFromProject(ProjectUser projectUser);
     System.Threading.Tasks.Task<bool> DoesProjectExist(Guid projectId);
     System.Threading.Tasks.Task<bool> IsUserInProject(Guid projectId, Guid userId);
+    
+    Task<bool> IsUserMemberOfProject(Guid projectId, Guid userId);
 }

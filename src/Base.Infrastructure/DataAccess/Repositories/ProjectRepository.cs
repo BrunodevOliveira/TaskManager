@@ -77,5 +77,9 @@ public class ProjectRepository : IProjectRepository
     {
         return await _context.ProjectUsers.AnyAsync(p => p.UserId == userId && p.ProjectId == projectId);
     }
-    
+
+    public async Task<bool> IsUserMemberOfProject(Guid projectId, Guid userId)
+    {
+        return await _context.ProjectUsers.AnyAsync(p => p.UserId == userId && p.ProjectId == projectId);
+    }
 }

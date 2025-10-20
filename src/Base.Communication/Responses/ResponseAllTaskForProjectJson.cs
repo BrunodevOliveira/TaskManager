@@ -4,5 +4,5 @@ namespace Base.Communication.Responses;
 
 public class ResponseAllTaskForProjectJson
 {
-    public List<ResponseTaskJson> Tasks { get; set; } = [];
+    public List<ResponseShortTaskJson> Tasks { get; set; } = [];
 }

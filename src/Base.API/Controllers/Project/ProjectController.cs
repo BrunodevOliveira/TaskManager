@@ -5,8 +5,10 @@ using Base.Application.UseCases.Projects.GetAll;
 using Base.Application.UseCases.Projects.GetForId;
 using Base.Application.UseCases.Projects.RemoveUserOfProject;
 using Base.Application.UseCases.Projects.Update;
+using Base.Application.UseCases.Tasks.GetAll;
 using Base.Communication.Requests;
 using Base.Communication.Response;
+using Base.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Base.API.Controllers.Project;
@@ -47,6 +49,19 @@ public class ProjectController : ControllerBase
     {
         var response = await useCase.Execute(id);
         return Ok(response);
+    }
+    
+    [HttpGet("{projectId}/tasks")]
+    [ProducesResponseType(typeof(ResponseAllTaskForProjectJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> GetAllTasksForProject([FromRoute] Guid id, [FromServices] IGetAllTasksForProjectUseCase  useCase)
+    {
+        var response = await useCase.Execute(id);
+        if(response.Tasks.Count == 0)
+        {
+            return NoContent();
+        }
+        return Ok(response.Tasks);
     }
 
     [HttpPost("{projectId}/users/{userId}")]

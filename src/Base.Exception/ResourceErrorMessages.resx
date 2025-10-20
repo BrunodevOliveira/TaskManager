@@ -93,4 +93,22 @@
     <data name="PROJECT_USER_NOT_FOUND" xml:space="preserve">
         <value>User not found in project</value>
     </data>
+    <data name="TASK_ID_REQUIRED" xml:space="preserve">
+        <value>Task ID is required</value>
+    </data>
+    <data name="TASK_STATUS_INVALID" xml:space="preserve">
+        <value>Status not valid</value>
+    </data>
+    <data name="TASK_CANNOT_BE_UPDATED" xml:space="preserve">
+        <value>Task cannot be updated</value>
+    </data>
+    <data name="TASK_CANNOT_BE_DELETED" xml:space="preserve">
+        <value> Task already done. Cannot be deleted</value>
+    </data>
+    <data name="USER_DOES_NOT_BELONG_TO_THE_PROJECT" xml:space="preserve">
+        <value>The user does not belong to the task project and cannot be assigned</value>
+    </data>
+    <data name="USER_NOT_ASSIGN_TASK" xml:space="preserve">
+        <value>User not assigned this task</value>
+    </data>
 </root>
