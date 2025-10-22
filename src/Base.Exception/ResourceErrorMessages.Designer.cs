@@ -60,6 +60,24 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Comment id is required.
+        /// </summary>
+        public static string COMMENT_ID_REQUIRED {
+            get {
+                return ResourceManager.GetString("COMMENT_ID_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comment not found.
+        /// </summary>
+        public static string COMMENT_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("COMMENT_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to TaskId is required.
         /// </summary>
         public static string COMMENT_TASKID_REQUIRED {
@@ -245,6 +263,24 @@ namespace Base.Exception {
         public static string UNKNOWN_ERROR {
             get {
                 return ResourceManager.GetString("UNKNOWN_ERROR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User cannot edit comment.
+        /// </summary>
+        public static string USER_CANNOT_DELETE_COMMENT {
+            get {
+                return ResourceManager.GetString("USER_CANNOT_DELETE_COMMENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User cannot edit comment.
+        /// </summary>
+        public static string USER_CANNOT_EDIT_COMMENT {
+            get {
+                return ResourceManager.GetString("USER_CANNOT_EDIT_COMMENT", resourceCulture);
             }
         }
         

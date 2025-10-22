@@ -22,4 +22,31 @@ public class CommentRepository : ICommentRepository
     {
         return await _context.Comments.AsNoTracking().Where(c => c.TaskId == taskId).ToListAsync(); 
     }
+
+    public async Task<List<Comment>> GetAllForUser(Guid userId)
+    {
+        return await _context.Comments.AsNoTracking().Where(c => c.UserId == userId).ToListAsync();
+    }
+
+    public async Task<List<Comment>> GetAllForProject(Guid projectId)
+    {
+        return await _context.Comments.AsNoTracking().Where(c => c.Task.ProjectId == projectId).ToListAsync();
+    }
+    public async Task<Comment?> GetById(Guid commentId)
+    {
+        return await _context.Comments.AsNoTracking().FirstOrDefaultAsync(c => c.Id == commentId);
+    }
+
+    public Task Update(Comment comment)
+    {
+         _context.Comments.Update(comment);
+         return Task.CompletedTask; 
+    }
+
+    public Task Delete(Guid commentId)
+    {
+        var commentDelete = new Comment {Id = commentId};
+       _context.Comments.Remove(commentDelete);
+       return Task.CompletedTask;
+    }
 }

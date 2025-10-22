@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Base.Communication.Requests;
 using Base.Communication.Response;
+using Base.Communication.Responses;
 using Base.Domain.Repositories;
 using Base.Domain.Repositories.Comment;
 using Base.Exception.ExceptionBase;

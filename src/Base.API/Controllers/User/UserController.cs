@@ -1,10 +1,12 @@
-﻿using Base.Application.UseCases.Users.Delete;
+﻿using Base.Application.UseCases.Comment.GetAllCommentsForUse;
+using Base.Application.UseCases.Users.Delete;
 using Base.Application.UseCases.Users.GetAll;
 using Base.Application.UseCases.Users.GetForId;
 using Base.Application.UseCases.Users.Put;
 using Base.Application.UseCases.Users.Register;
 using Base.Communication.Requests;
 using Base.Communication.Response;
+using Base.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Base.API.Controllers.User;
@@ -31,6 +33,19 @@ public class UserController : ControllerBase
     {
         var response = await useCase.Execute();
         if (response.Users.Count == 0) return NoContent();
+        
+        return Ok(response);
+    }
+
+    [HttpGet("{userId}/comments")]
+    [ProducesResponseType(typeof(ResponseAllCommentsForUserJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ResponseErrorJson),StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAllCommentsForUser([FromRoute] Guid userId, [FromServices] IGetAllCommentsForUserUseCase useCase)
+    {
+        var response = await useCase.Execute(userId);
+        if(response.Comments.Count == 0) return NoContent();
         
         return Ok(response);
     }

@@ -60,6 +60,24 @@ namespace Base.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Id do comentário é obrigatório.
+        /// </summary>
+        public static string COMMENT_ID_REQUIRED {
+            get {
+                return ResourceManager.GetString("COMMENT_ID_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comentário não encontrado.
+        /// </summary>
+        public static string COMMENT_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("COMMENT_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to TaskId é obrigatório.
         /// </summary>
         public static string COMMENT_TASKID_REQUIRED {
@@ -245,6 +263,24 @@ namespace Base.Exception {
         public static string UNKNOWN_ERROR {
             get {
                 return ResourceManager.GetString("UNKNOWN_ERROR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usuário não tem permissão para editar o comentário.
+        /// </summary>
+        public static string USER_CANNOT_DELETE_COMMENT {
+            get {
+                return ResourceManager.GetString("USER_CANNOT_DELETE_COMMENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edição não permitida para esse usuário.
+        /// </summary>
+        public static string USER_CANNOT_EDIT_COMMENT {
+            get {
+                return ResourceManager.GetString("USER_CANNOT_EDIT_COMMENT", resourceCulture);
             }
         }
         

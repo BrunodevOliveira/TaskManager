@@ -111,4 +111,16 @@
     <data name="USER_NOT_ASSIGN_TASK" xml:space="preserve">
         <value>User not assigned this task</value>
     </data>
+    <data name="COMMENT_ID_REQUIRED" xml:space="preserve">
+        <value>Comment id is required</value>
+    </data>
+    <data name="COMMENT_NOT_FOUND" xml:space="preserve">
+        <value>Comment not found</value>
+    </data>
+    <data name="USER_CANNOT_EDIT_COMMENT" xml:space="preserve">
+        <value>User cannot edit comment</value>
+    </data>
+    <data name="USER_CANNOT_DELETE_COMMENT" xml:space="preserve">
+        <value>User cannot edit comment</value>
+    </data>
 </root>

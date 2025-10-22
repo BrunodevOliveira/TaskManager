@@ -111,4 +111,16 @@
     <data name="USER_NOT_ASSIGN_TASK" xml:space="preserve">
         <value>Usuário não é o atribuído a tarefa</value>
     </data>
+    <data name="COMMENT_ID_REQUIRED" xml:space="preserve">
+        <value>Id do comentário é obrigatório</value>
+    </data>
+    <data name="COMMENT_NOT_FOUND" xml:space="preserve">
+        <value>Comentário não encontrado</value>
+    </data>
+    <data name="USER_CANNOT_EDIT_COMMENT" xml:space="preserve">
+        <value>Edição não permitida para esse usuário</value>
+    </data>
+    <data name="USER_CANNOT_DELETE_COMMENT" xml:space="preserve">
+        <value>Usuário não tem permissão para editar o comentário</value>
+    </data>
 </root>

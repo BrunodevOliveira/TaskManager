@@ -1,6 +1,11 @@
 ﻿using Base.Application.AutoMapper;
 using Base.Application.UseCases.Comment.Add;
+using Base.Application.UseCases.Comment.Delete;
 using Base.Application.UseCases.Comment.GetAll;
+using Base.Application.UseCases.Comment.GetAllCommentsForProject;
+using Base.Application.UseCases.Comment.GetAllCommentsForUse;
+using Base.Application.UseCases.Comment.GetById;
+using Base.Application.UseCases.Comment.Update;
 using Base.Application.UseCases.Projects.AddUser;
 using Base.Application.UseCases.Projects.Create;
 using Base.Application.UseCases.Projects.Delete;
@@ -77,6 +82,11 @@ public static class DependencyInjectionExtension
         // UseCases de Comment 
         services.AddScoped<ICommentAddUseCase, CommentAddUseCase>();
         services.AddScoped<IGetAllCommentsForTaskUseCase, GetAllCommentsForTaskUseCaseUseCase>();
+        services.AddScoped<IUpdateCommentUseCase, UpdateCommentUseCase>();
+        services.AddScoped<IDeleteCommentUseCase, DeleteCommentUseCase>();
+        services.AddScoped<IGetCommentByIdUseCase, GetCommentByIdUseCase>();
+        services.AddScoped<IGetAllCommentsForUserUseCase, GetAllCommentsForUserUseCase>();
+        services.AddScoped<IGetAllCommentsForProject, GetAllCommentsForProjectUseCase>();
         
     }
 }

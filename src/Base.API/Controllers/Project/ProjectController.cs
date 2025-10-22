@@ -1,4 +1,5 @@
-﻿using Base.Application.UseCases.Projects.AddUser;
+﻿using Base.Application.UseCases.Comment.GetAllCommentsForProject;
+using Base.Application.UseCases.Projects.AddUser;
 using Base.Application.UseCases.Projects.Create;
 using Base.Application.UseCases.Projects.Delete;
 using Base.Application.UseCases.Projects.GetAll;
@@ -54,14 +55,27 @@ public class ProjectController : ControllerBase
     [HttpGet("{projectId}/tasks")]
     [ProducesResponseType(typeof(ResponseAllTaskForProjectJson), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> GetAllTasksForProject([FromRoute] Guid id, [FromServices] IGetAllTasksForProjectUseCase  useCase)
+    public async Task<IActionResult> GetAllTasksForProject([FromRoute] Guid projectId, [FromServices] IGetAllTasksForProjectUseCase  useCase)
     {
-        var response = await useCase.Execute(id);
+        var response = await useCase.Execute(projectId);
         if(response.Tasks.Count == 0)
         {
             return NoContent();
         }
         return Ok(response.Tasks);
+    }
+    
+    [HttpGet("{projectId}/comments")]
+    [ProducesResponseType(typeof(ResponseAllCommentsForUserJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ResponseErrorJson),StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAllCommentsForProject([FromRoute] Guid projectId, [FromServices] IGetAllCommentsForProject useCase)
+    {
+        var response = await useCase.Execute(projectId);
+        if(response.Comments.Count == 0) return NoContent();
+        
+        return Ok(response);
     }
 
     [HttpPost("{projectId}/users/{userId}")]

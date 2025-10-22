@@ -1,4 +1,5 @@
-﻿using Base.Application.UseCases.Projects.Delete;
+﻿using Base.Application.UseCases.Comment.GetAll;
+using Base.Application.UseCases.Projects.Delete;
 using Base.Application.UseCases.Tasks.Add;
 using Base.Application.UseCases.Tasks.AssignUserToTask;
 using Base.Application.UseCases.Tasks.ChangeTaskStatus;
@@ -35,6 +36,24 @@ public class TasksController : ControllerBase
         var response = await useCase.Execute(id);
         return Ok(response);
     }
+    
+    
+    [HttpGet("{taskId}/comments")]
+    [ProducesResponseType(typeof(ResponseAllCommentsForTaskJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> GetAllCommentsForTask([FromRoute] Guid id,
+        [FromServices] IGetAllCommentsForTaskUseCase useCase)
+    {
+        var result = await useCase.Execute(id);
+
+        if (!result.Comments.Any())
+        {
+            return NoContent();
+        }
+
+        return Ok(result);
+    }
+    
 
     [HttpPost("{id}")]
     [ProducesResponseType(typeof(ResponseTaskJson), StatusCodes.Status200OK)]
